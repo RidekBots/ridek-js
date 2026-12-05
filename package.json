@@ -1,0 +1,48 @@
+{
+	"name": "ridek",
+	"version": "0.1.0",
+	"description": "TypeScript client of Ridek's APIs",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/RidekBots/ridek-js.git"
+	},
+	"type": "module",
+	"engines": {
+		"node": ">=22"
+	},
+	"packageManager": "pnpm@10.33.0",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"sideEffects": false,
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"typecheck": "tsc --noEmit",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"check": "concurrently \"pnpm typecheck\" \"pnpm lint\" \"pnpm format:check\"",
+		"clean": "rm -rf dist *.tsbuildinfo"
+	},
+	"dependencies": {
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@stylistic/eslint-plugin": "^6.0.1",
+		"@types/node": "^24.19.4",
+		"concurrently": "^10.0.7",
+		"eslint": "^9.39.5",
+		"jiti": "^2.7.0",
+		"prettier": "^3.10.1",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.74.0"
+	}
+}

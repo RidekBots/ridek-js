@@ -1,0 +1,9 @@
+# Repository guidance
+
+- This is the official TypeScript client of Ridek's APIs, the npm package `ridek`: one package for every API, an ES module that uses the runtime's `fetch` and checks every answer with Zod. Zod is its only dependency; keep it that way. Use `pnpm`.
+- `src/core/` and `src/contract.gen.ts` are what every API shares: options, the transport (calls, timeouts, retries), `ApiTransport` (one API's calls at its address), `Meta`, and `RidekError`. `src/contract.gen.ts` is generated from the contract every API shares (the error body, the shared codes, the headers). Keep every API's names out of the core.
+- Each API is a folder of its own, named for it, as `src/ssx/`: its `contract.gen.ts`, generated from the API's contract, its class (`client.ts`) taking the shared `Transport` and its `ApiOptions`, and an `index.ts` that `src/index.ts` exports as a namespace (`export * as ssx`). `Ridek` (`src/client.ts`) holds each API's part, and `RidekOptions` each API's options. Adding an API is adding its folder, its part and option, its namespace export, and its row and section in the README.
+- Never edit a `contract.gen.ts` by hand: change the contract it comes from, in its own private repository, and regenerate it there.
+- A call is retried only when trying it again cannot change or charge anything twice (`Call.isRetryable`); never mark a call that may be charged, or that changes a session, as retryable. The README states the rule.
+- This repository is public. Code, comments, and the README describe only what a client sends and receives, never how the APIs produce their results.
+- Expand every nonempty object literal and object type, one property per line. Never add, write, run, or plan tests unless explicitly asked; `pnpm check` runs the type check, lint, and format check.
